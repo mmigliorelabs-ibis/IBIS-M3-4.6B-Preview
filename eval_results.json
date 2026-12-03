@@ -1,0 +1,44 @@
+{
+  "model": "MMiglioreLabs/IBIS-M3-4.6B-Preview",
+  "phase": "Phase 1 of 4 (Mid-Pretraining Preview, K=1, KD=0.0, no annealing)",
+  "updated_at": "2026-12-03",
+  "architecture_verification": {
+    "unique_parameters": 4607848115,
+    "looped_moe_zero_init_max_logit_delta_k3_vs_k1": 0.0,
+    "looped_moe_unit_tests_passed": "5/5 (PyTorch fp32/bf16 + C++ ibis.cpp)"
+  },
+  "checkpoints": [
+    {
+      "step": 123751,
+      "tokens_millions": 1819.6,
+      "mmlu_pct": 21.0,
+      "mmlu_n": 500,
+      "arc_easy_pct": 23.2,
+      "arc_easy_n": 500,
+      "gsm8k_pct": 0.0,
+      "gsm8k_n": 30,
+      "humaneval_pct": 0.0,
+      "humaneval_n": 30
+    },
+    {
+      "step": 521001,
+      "tokens_millions": 8383.0,
+      "mmlu_pct": 21.5,
+      "mmlu_n": 200,
+      "arc_easy_pct": 31.0,
+      "arc_easy_n": 200
+    },
+    {
+      "step": 557001,
+      "tokens_millions": 9562.6,
+      "mmlu_pct": 22.4,
+      "mmlu_n": 250,
+      "arc_easy_pct": 26.0,
+      "arc_easy_n": 200,
+      "gsm8k_pct": 0.0,
+      "gsm8k_n": 10,
+      "humaneval_pct": 0.0,
+      "humaneval_n": 10
+    }
+  ]
+}
