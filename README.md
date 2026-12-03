@@ -7,7 +7,7 @@
     <a href="https://mmiglioreibis.com/"><img src="https://img.shields.io/badge/Website-mmiglioreibis.com-0ea5e9?style=for-the-badge" alt="Website" /></a>
     <a href="https://doi.org/10.5281/zenodo.24781510"><img src="https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24781510-1682d4?style=for-the-badge" alt="Zenodo DOI v3.1" /></a>
     <a href="https://mmiglioreibis.com/supporta.html?lang=en"><img src="https://img.shields.io/badge/Fund_GPU_Hours-RTX_PRO_6000-f59e0b?style=for-the-badge" alt="Fund GPU Hours" /></a>
-    <a href="https://mmiglioreibis.com/servizi.html?lang=en"><img src="https://img.shields.io/badge/B2B_Offline_AI-GDPR_%2F_DSGVO-22c55e?style=for-the-badge" alt="Offline AI Services" /></a>
+    <a href="https://mmiglioreibis.com/servizi.html?lang=en"><img src="https://img.shields.io/badge/Business_Interest-v1.0_License-22c55e?style=for-the-badge" alt="Future v1.0 Business License Interest" /></a>
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/License-CC--BY--NC--SA--4.0-6366f1?style=for-the-badge" alt="License" /></a>
   </p>
 </div>
@@ -75,12 +75,12 @@ Training runs 24/7 on a single **NVIDIA RTX PRO 6000 Blackwell (96 GB)** (`~$1.5
 
 ---
 
-## 4. Support Independent Offline AI & Enterprise Services
+## 4. Support Independent Research & Future v1.0 Business License
 
 MMigliore Labs is 100% independent — no venture capital, no Big Tech sponsorship.
 
 - ⚡ **Fund Real GPU Hours (`€5 = ~3.5h`, `€35 = 1 full day`):** [https://mmiglioreibis.com/supporta.html](https://mmiglioreibis.com/supporta.html?lang=en)
-- 💼 **100% Offline GDPR/DSGVO AI Setup for Businesses (Italy & Germany):** [https://mmiglioreibis.com/servizi.html](https://mmiglioreibis.com/servizi.html?lang=en)
+- 🏢 **Future Commercial License Interest (when v1.0 releases, end of Dec 2026 — no services for sale today):** [https://mmiglioreibis.com/servizi.html](https://mmiglioreibis.com/servizi.html?lang=en)
 - 🌐 **Official Website:** [https://mmiglioreibis.com/](https://mmiglioreibis.com/)
 - ✉️ **Direct Contact:** `info@mmiglioreibis.com`
 
