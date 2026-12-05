@@ -4,6 +4,8 @@
   <img src="assets/logo.png" alt="MMigliore Labs IBIS" width="96" />
 </p>
 
+**[English](README.md) · [Italiano](README.it.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt.md) · [العربية](README.ar.md)**
+
 Website: https://mmiglioreibis.com  
 Hugging Face: https://huggingface.co/MMiglioreLabs/IBIS-M3-4.6B-Preview  
 Companion Mini Model: https://github.com/mmigliorelabs-ibis/IBIS-Mini-0.99B-Preview  
