@@ -1,7 +1,7 @@
 {
   "model": "MMiglioreLabs/IBIS-M3-4.6B-Preview",
   "phase": "Phase 1 of 4 (Mid-Pretraining Preview, K=1, KD=0.0, no annealing)",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-05",
   "architecture_verification": {
     "unique_parameters": 4607848115,
     "looped_moe_zero_init_max_logit_delta_k3_vs_k1": 0.0,
@@ -39,6 +39,28 @@
       "gsm8k_n": 10,
       "humaneval_pct": 0.0,
       "humaneval_n": 10
+    },
+    {
+      "step": 573001,
+      "tokens_millions": 10086.9,
+      "mmlu_pct": 22.0,
+      "mmlu_n": 250,
+      "arc_easy_pct": 22.5,
+      "arc_easy_n": 200
     }
-  ]
+  ],
+  "live_validation_snapshot": {
+    "step": 598750,
+    "tokens_millions": 10932.2,
+    "val_ce": {
+      "it": 4.5984,
+      "en": 6.0311,
+      "code": 2.2763,
+      "thinking": 2.846,
+      "tool": 3.385,
+      "agent": 3.6727,
+      "identity": 4.2097,
+      "media": 3.8599
+    }
+  }
 }

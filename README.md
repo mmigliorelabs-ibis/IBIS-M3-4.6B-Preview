@@ -1,94 +1,61 @@
-<div align="center">
-  <img src="assets/logo.png" alt="MMigliore Labs · IBIS-M3" width="110" />
-  <h1>IBIS-M3 · 4.61B Ternary MoE Omnimodal (Preview)</h1>
-  <p><strong>Native BitNet b1.58 Ternary · 32-Expert Sparse MoE (top-8) · Complex Mamba-3 SSM · Engram · ~1.2–1.5 GB Offline</strong></p>
-  <p>
-    <a href="https://huggingface.co/MMiglioreLabs/IBIS-M3-4.6B-Preview"><img src="https://img.shields.io/badge/Hugging_Face-IBIS--M3--4.6B--Preview-ffcc00?style=for-the-badge" alt="Hugging Face" /></a>
-    <a href="https://mmiglioreibis.com/"><img src="https://img.shields.io/badge/Website-mmiglioreibis.com-0ea5e9?style=for-the-badge" alt="Website" /></a>
-    <a href="https://doi.org/10.5281/zenodo.24781510"><img src="https://img.shields.io/badge/Zenodo_DOI-10.5281%2Fzenodo.24781510-1682d4?style=for-the-badge" alt="Zenodo DOI v3.1" /></a>
-    <a href="https://mmiglioreibis.com/supporta.html?lang=en"><img src="https://img.shields.io/badge/Fund_GPU_Hours-RTX_PRO_6000-f59e0b?style=for-the-badge" alt="Fund GPU Hours" /></a>
-    <a href="https://mmiglioreibis.com/servizi.html?lang=en"><img src="https://img.shields.io/badge/Business_Interest-v1.0_License-22c55e?style=for-the-badge" alt="Future v1.0 Business License Interest" /></a>
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img src="https://img.shields.io/badge/License-CC--BY--NC--SA--4.0-6366f1?style=for-the-badge" alt="License" /></a>
-  </p>
-</div>
+# IBIS-M3 4.61B (Preview)
 
----
+<p align="center">
+  <img src="assets/logo.png" alt="MMigliore Labs IBIS" width="96" />
+</p>
 
-> ### ⚠️ Honest Research Status (`2026-12-03` — Phase 1 of 4)
-> **IBIS-M3 is currently in active pre-training (~9.9B tokens seen on a single RTX PRO 6000 Blackwell).**
-> This repository is an **open, transparent research preview** documenting the real architecture, memory footprint (`~1.2–1.5 GB`), `O(1)` Mamba-3 state scaling, and verified Looped MoE zero-disruption invariance (`0.00e+00`) ahead of the **full IBIS-M3 v1.0 release (end of December 2026)**.
->
-> **We do not inflate benchmarks:** at ~9.9B tokens in Phase 1 (`K = 1`, `KD = 0.0`, no annealing yet), open reasoning benchmarks (`GSM8K`, `HumanEval`) are still `0.0%`. Full text/coding coherence is targeted in **Phase 2 (Looped MoE 10 → 22 layers) + Phase 4 (Cosine Annealing + KD from Qwen2.5-Coder-32B / Minerva-7B)**.
->
-> 📄 **Technical Preprint (PDF, Open Access):** [https://zenodo.org/records/24781510](https://zenodo.org/records/24781510) (`DOI: 10.5281/zenodo.24781510` · Concept DOI: `10.5281/zenodo.23451190`)
+Website: https://mmiglioreibis.com  
+Hugging Face: https://huggingface.co/MMiglioreLabs/IBIS-M3-4.6B-Preview  
+Companion Mini Model: https://github.com/mmigliorelabs-ibis/IBIS-Mini-0.99B-Preview  
+Technical Preprint (Zenodo): https://zenodo.org/records/24781510 (DOI: `10.5281/zenodo.24781510`)
 
----
+I am building IBIS because almost every capable AI model today forces you into the same two choices: pay monthly cloud subscriptions while sending your private files to someone else's server, or buy expensive workstation GPUs. IBIS is a local, offline language model (LLM) written and trained from scratch so it can run on an ordinary consumer laptop with 1-2 GB of RAM and no GPU.
 
-## 1. Key Architectural Innovations
+This repository tracks **IBIS-M3 4.61B**, the main desktop/laptop model (`4,607,848,115` unique parameters, ~`1.4B` active per token). If you are looking for the smaller mobile-targeted sibling (`991M` parameters, Looped MoE), see [IBIS-Mini-0.99B-Preview](https://github.com/mmigliorelabs-ibis/IBIS-Mini-0.99B-Preview).
 
-IBIS-M3 is designed from scratch by independent researcher **Fortunato Milko Migliore** ([MMigliore Labs](https://mmiglioreibis.com/), Germany & Italy) to run **100% offline on ordinary consumer laptops with ~1–2 GB RAM and 0 GPU** via SSD layer-window streaming.
+## Honest status right now (Phase 1 of 4)
 
-| Specification | Verified Value (`base_VAST.pt` · `config.json`) | Practical Impact |
-| :--- | :--- | :--- |
-| **Unique Parameters** | **`4,607,848,115` (`4.61B`)** (`+5.25M` JEPA predictor) | High knowledge capacity (`~1.4B` active per token) |
-| **Sparse MoE + Prefetch** | **`32` experts, `top-8` active** (`4.137B` MoE params) + **Expert Prefetch Head** (`~80–83%` hit rate) | Fast edge/SSD streaming by predicting next-block experts ahead of time |
-| **Native Quantization** | **BitNet b1.58 Ternary `{-1, 0, +1}`** (`990` BitLinear layers, `qlam = 1.00`) | Packs down to **`~1.2–1.5 GB`** vs `~9.2 GB` (`bf16`) for a dense 4.6B Transformer (**~6–7× smaller**) |
-| **Recurrent Backbone** | **Complex Mamba-3 SSM** (`70.92M` params · `ssm_dim=64`, `d_conv=4`, `expand=2`) | **`O(1)` memory state** — no KV-cache explosion on long context |
-| **Titans TTT MemoryCore** | **Surprise-Gated Associative Memory** (`34.10M` params across 10 blocks) | Differentiable episodic test-time memory per block |
-| **Neuromorphic Sparsity** | **LIF Spiking Dense** (`10.52M` params · `tau=2.0`, `v_threshold=1.0`) | Energy-aware sparse spiking activation |
-| **Engram Matrix** | **`6.56M` params** (`embed_2gram` + `embed_3gram`, `32,768` buckets, `dim=64`, `conv1d`, `q/k/v/out_proj`) | 0-FLOP N-gram knowledge retrieval with SSD offload |
-| **PsicheAttiva v2** | **`28.61M` params** (`reasoner 25.20M`, `wisdom_bank 2.36M` w/ orthogonal diversity `ortho`, `personality 1.05M`) | Post-backbone cognitive refinement + persistent wisdom slots |
-| **Thinking Module** | **`16.80M` params** (`mini_reasoner`, `think_depth_predictor`, `think_gate`) | Dynamic `<think>...</think>` reasoning depth control |
-| **JEPA Latent Predictor** | **`5.25M` params** (`lat` loss active in training) | Self-supervised latent next-state prediction |
-| **Native Tool Calling** | **`tool_head`** (`tool_classifier`, `tool_param_generator`, `param_decoder`) | Native structured agent/tool invocation |
-| **Native Audio (STT + TTS)** | **IbisAudioCodec (100% Native Proprietary)** — `24 kHz` mono, `12.5 Hz` latent frames, 8-level Split RVQ (`16,384` audio tokens `152,159..168,542`, zero external dependencies) | Unified bidirectional speech-to-text & text-to-speech integrated directly in IBIS & GGUF |
-| **Vision, OCR & Image Gen** | **`vision_encoder`** (`14.62M`) + **`ocr_head`** + **`vision_generator`** (`30.95M` w/ `codebook`, `decoder`, `face_preservation`, `lm_to_visual`) | Image understanding, OCR, and native image generation in one checkpoint |
-| **Looped MoE (Phase 2 Ready)** | `2` Prelude + `6 × K` Looped Core + `2` Coda (`10 → 22–28` logical layers) | **Zero-disruption verified:** `max|logits(K=3) - logits(K=1)| = 0.00e+00` (PyTorch `fp32/bf16` & C++ `ibis.cpp`) with **+0 MB** model growth |
+The model is still in mid-pretraining (`~10.93B` tokens read as of December 5, 2026 on a single rented RTX PRO 6000 Blackwell). This is an open engineering preview showing the architecture, config, and current raw benchmark numbers ahead of the v1.0 release targeted for late December 2026.
 
-> *Note on Looped MoE (`0.00e+00`):* Verified as **architectural zero-init pre-training invariance on logits** (5/5 unit tests in PyTorch & C++ `ibis.cpp`); active Looped MoE training (`10 → 22` logical layers) begins in **Phase 2**.
+At this stage (`K = 1` single pass, no cosine annealing or knowledge distillation yet), free-form math and coding benchmarks (`GSM8K`, `HumanEval`) are still `0.0%` and factual recall still makes mistakes. Coherent chat, reasoning, and code quality are the focus of Phase 2 (Looped MoE), Phase 3 (long-context calibration), and Phase 4 (cosine annealing plus distillation from `Qwen2.5-Coder-32B` and `Minerva-7B`).
 
----
+## Architecture overview
 
-## 2. Transparent Phase 1 Evaluation Snapshot (`eval_results.json`)
+Instead of compressing a 16-bit Transformer after training, IBIS is trained natively with 1.58-bit ternary weights from token zero and replaces standard attention KV-caches with a constant-memory state-space backbone:
 
-All results below were measured locally on the live Vast.ai checkpoint (`base_VAST.pt`, Phase 1 raw pre-training, `K = 1`, `KD = 0.0`, no annealing):
+- **Native BitNet b1.58 ternary weights (`990` BitLinear layers, `qlam = 1.00`):** Weights live in `{-1, 0, +1}`. That shrinks a 4.6B model from `~9.2 GB` (`bf16`) down to `~1.2-1.5 GB`, and turns most matrix multiplications into additions on CPU.
+- **Complex Mamba-3 SSM (`70.92M` params):** Keeps recurrent state memory `O(1)` regardless of sequence length, avoiding KV-cache memory spikes on long inputs.
+- **Sparse MoE with Expert Prefetch (`32` experts, `top-8` active):** `4.14B` parameters sit inside routed experts while only ~`1.4B` parameters are active per token. A lightweight prefetch head predicts upcoming experts at `~80-83%` accuracy so weights can stream from NVMe SSD.
+- **Looped MoE (`10` physical blocks -> `22-28` logical layers):** Core blocks `[2..7]` can loop `K = 3` or `4` times at inference/Phase 2 without increasing weight file size (`0 MB` overhead). Pre-training zero-init invariance (`max|logits(K=3) - logits(K=1)| = 0.00e+00`) passes 5/5 unit checks in both PyTorch and `ibis.cpp`.
+- **Engram N-gram table (`6.56M` params) + Titans TTT MemoryCore (`34.10M` params):** Constant-time lexical lookup with SSD mmap support paired with surprise-gated episodic memory.
+- **PsicheAttiva v2 (`28.61M`), Thinking (`16.80M`), and Multimodal Heads:** Dynamic `<think>` reasoning depth, native tool head, `vision_encoder` (`14.62M`), OCR head, `vision_generator` (`30.95M`), and a custom `24 kHz` 8-level Split RVQ audio codec (`IbisAudioCodec`, `16,384` audio tokens in the shared `168,576` vocabulary).
 
-| Evaluation | `step 123,751` (`1.82B` tok) | `step 521,001` (`8.38B` tok) | `step 557,001` (`9.56B` tok) | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| **ARC-Easy** | `23.2%` (500 q) | **`31.0%`** (200 q) | `26.0%` (200 q) | Rising from baseline |
-| **MMLU** | `21.0%` (500 q) | `21.5%` (200 q) | **`22.4%`** (250 q) | Still near random during raw Phase 1 |
-| **GSM8K** | `0.0%` (30 q) | — | `0.0%` (10 q) | Awaits Phase 2 Looped MoE + Phase 4 Annealing/KD |
-| **HumanEval** | `0.0%` (30 q) | — | `0.0%` (10 q) | Awaits Phase 2 Looped MoE + Phase 4 Annealing/KD |
-| **Looped MoE Invariance (`K=3` vs `K=1`)** | — | **`0.00e+00`** | **`0.00e+00`** | Architectural zero-init pre-training invariance on logits (5/5 tests); full Looped MoE training starts Phase 2 |
-| **Vision / OCR Loss (train)** | — | `vis ~1.10`, `ocr ~0.26` | **`vis ~0.85`, `ocr ~0.11`** | Multimodal heads converging cleanly |
+## Observed checkpoints and benchmarks
 
----
+Measured locally on downloaded Vast.ai checkpoints (raw Phase 1, `K = 1`, `KD = 0.0`, no annealing):
 
-## 3. Roadmap to IBIS-M3 v1.0 (End of December 2026)
+| Checkpoint | Tokens Seen | ARC-Easy | MMLU | GSM8K | HumanEval |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `step 123,751` | `1.82B` | `23.2%` (`500` q) | `21.0%` (`500` q) | `0.0%` (`30` q) | `0.0%` (`30` q) |
+| `step 521,001` | `8.38B` | `31.0%` (`200` q) | `21.5%` (`200` q) | — | — |
+| `step 557,001` | `9.56B` | `26.0%` (`200` q) | `22.4%` (`250` q) | `0.0%` (`10` q) | `0.0%` (`10` q) |
+| `step 573,001` | `10.09B` | `22.5%` (`200` q) | `22.0%` (`250` q) | — | — |
 
-Training runs 24/7 on a single **NVIDIA RTX PRO 6000 Blackwell (96 GB)** (`~$1.52/hour` ≈ `€35/day`):
+Live remote validation at `step 598,750` (`~10.93B` tokens): `code = 2.2763`, `thinking = 2.8460`, `tool = 3.3850`, `agent = 3.6727`, `media = 3.8599`, `identity = 4.2097`, `it = 4.5984`, `en = 6.0311`.
 
-1. **Phase 1 (Active now → ~12.5B tokens):** Hybrid pre-training (`K = 1`, `LR = 1.5e-5`, `text_weight = 0.28`).
-2. **Phase 2 (Dec 9–12):** Zero-disruption **Looped MoE** expansion (`10 → 22` logical layers via `--max-loops 4 --varloop`).
-3. **Phase 3 (Dec 13–14):** **Long-Context** calibration (`8k–16k+` tokens) for Mamba-3 + Engram.
-4. **Phase 4 (Dec 15–19):** **Cosine Annealing (`LR → 3e-6`) + Knowledge Distillation** (`Qwen2.5-Coder-32B-Instruct` & `Minerva-7B`) + full public benchmark suite + **~1.3 GB ternary GGUF v1.0 release**.
+## Road to v1.0
 
----
+1. **Phase 1 (Active):** Base hybrid pre-training (`K = 1`, `RTX PRO 6000 WS`).
+2. **Phase 2:** Enable `Looped MoE` (`10 -> 22` logical layers, zero-disruption init).
+3. **Phase 3:** Long-context calibration (`8k-16k+` tokens) for Mamba-3 and Engram.
+4. **Phase 4:** Cosine LR annealing + Knowledge Distillation (`Qwen2.5-Coder-32B`, `Minerva-7B`) + clean instruction tuning and public GGUF/ternary export.
 
-## 4. Support Independent Research & Future v1.0 Business License
+## Project links and contact
 
-MMigliore Labs is 100% independent — no venture capital, no Big Tech sponsorship.
-
-- ⚡ **Fund Real GPU Hours (`€5 = ~3.5h`, `€35 = 1 full day`):** [https://mmiglioreibis.com/supporta.html](https://mmiglioreibis.com/supporta.html?lang=en)
-- 🏢 **Future Commercial License Interest (when v1.0 releases, end of Dec 2026 — no services for sale today):** [https://mmiglioreibis.com/servizi.html](https://mmiglioreibis.com/servizi.html?lang=en)
-- 🌐 **Official Website:** [https://mmiglioreibis.com/](https://mmiglioreibis.com/)
-- ✉️ **Direct Contact:** `info@mmiglioreibis.com`
-
----
-
-## 5. License & Citation
-
-Released under **CC-BY-NC-SA-4.0** (see `LICENSE.txt`): free for personal use, research, and non-commercial experimentation/derivatives (must attribute MMigliore Labs and keep the same non-commercial ShareAlike license); commercial use requires a written commercial license from MMigliore Labs.
+- Author: Fortunato Milko Migliore (`info@mmiglioreibis.com`) — Germany & Sicily, Italy
+- Support GPU hours (self-funded, no VC): https://mmiglioreibis.com/supporta.html
+- Future v1.0 business license interest: https://mmiglioreibis.com/servizi.html
+- License: `CC-BY-NC-SA-4.0` (see `LICENSE.txt`)
 
 ```bibtex
 @misc{migliore2026ibism3,
@@ -97,7 +64,7 @@ Released under **CC-BY-NC-SA-4.0** (see `LICENSE.txt`): free for personal use, r
   year   = {2026},
   doi    = {10.5281/zenodo.24781510},
   url    = {https://zenodo.org/records/24781510},
-  howpublished = {\url{https://huggingface.co/MMiglioreLabs/IBIS-M3-4.6B-Preview}},
+  howpublished = {\url{https://github.com/mmigliorelabs-ibis/IBIS-M3-4.6B-Preview}},
   note   = {MMigliore Labs, https://mmiglioreibis.com (Concept DOI: 10.5281/zenodo.23451190)}
 }
 ```
